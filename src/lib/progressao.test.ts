@@ -153,12 +153,17 @@ describe('programa (seção 5)', () => {
   it('A e B têm 8 exercícios principais cada, na ordem da especificação', () => {
     const principais = (c: string) => TREINO_EXERCICIOS.filter((te) => te.treino_id === TREINOS.find((t) => t.codigo === c)!.id && te.bloco === 'principal')
       .sort((a, b) => a.ordem - b.ordem).map((te) => EXERCICIOS.find((e) => e.id === te.exercicio_id)!.slug)
-    expect(principais('A')).toEqual(['supino', 'puxador-alto', 'desenvolvimento', 'rosca-direta', 'triceps-polia', 'ponte-gluteo', 'elevacao-perna', 'prancha'])
-    expect(principais('B')).toEqual(['peck-deck', 'remada-baixa', 'pullover', 'encolhimento', 'rosca-inversa', 'abducao-quadril', 'panturrilha', 'abdominal-crunch'])
+    expect(principais('A')).toEqual(['peck-deck', 'puxador-alto', 'elevacao-frontal', 'rosca-direta', 'triceps-polia', 'ponte-gluteo', 'elevacao-perna', 'prancha'])
+    expect(principais('B')).toEqual(['flexao-inclinada', 'remada-baixa', 'pullover', 'encolhimento', 'rosca-inversa', 'abducao-quadril', 'panturrilha', 'abdominal-crunch'])
   })
   it('tetos de peso corporal (7.2)', () => {
     const teto = (slug: string) => prescricaoBase(programa, ex(slug).id)?.teto
-    expect([teto('ponte-gluteo'), teto('elevacao-perna'), teto('abducao-quadril'), teto('panturrilha'), teto('abdominal-crunch'), teto('prancha')]).toEqual([20, 15, 20, 25, 20, 60])
+    expect([teto('ponte-gluteo'), teto('elevacao-perna'), teto('abducao-quadril'), teto('panturrilha'), teto('abdominal-crunch'), teto('prancha'), teto('flexao-inclinada')]).toEqual([20, 15, 20, 25, 20, 60, 15])
+  })
+  it('só usa o que a ME200 faz (sem supino e desenvolvimento) e mantém os ids antigos', () => {
+    const usados = new Set(TREINO_EXERCICIOS.map((te) => te.exercicio_id))
+    expect(usados.has(ex('supino').id) || usados.has(ex('desenvolvimento').id)).toBe(false)
+    expect([ex('supino').id, ex('peck-deck').id, ex('abdominal-crunch').id, ex('flexao-inclinada').id, ex('elevacao-frontal').id]).toEqual([1, 6, 15, 30, 31])
   })
   it('nenhum exercício proibido (agachamento, extensor, flexor) e todo exercício tem GIF e textos', () => {
     for (const e of EXERCICIOS) {
@@ -173,7 +178,7 @@ describe('programa (seção 5)', () => {
 
 describe('motor: simulação de algumas sessões', () => {
   const cfg = { ...CONFIG_PADRAO, data_inicio: '2026-12-01' }
-  const supino = ex('supino'), ponte = ex('ponte-gluteo')
+  const supino = ex('peck-deck'), ponte = ex('ponte-gluteo')
   const serie = (sessao_id: string, exercicio_id: number, numero: number, carga_kg: number | null, reps: number, rir = 3): Serie =>
     ({ id: `${sessao_id}-${exercicio_id}-${numero}`, sessao_id, exercicio_id, numero, carga_kg, reps, rir })
 

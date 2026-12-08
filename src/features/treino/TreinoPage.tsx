@@ -322,7 +322,7 @@ function Terminar({ aberto, r, principais, onFechar, onSalvo }: { aberto: boolea
         </div>
         <label className="flex flex-col gap-1.5">
           <span className="text-[14px] font-medium text-muted">Observação (opcional)</span>
-          <Textarea rows={3} value={obs} onChange={(e) => setObs(e.target.value)} placeholder="Ex.: dormi mal, a máquina do supino estava pesada…" />
+          <Textarea rows={3} value={obs} onChange={(e) => setObs(e.target.value)} placeholder="Ex.: dormi mal, o voador estava pesado…" />
         </label>
         <Button className="!h-14 !text-[17px]" disabled={salvando || nenhuma} onClick={salvar}>{salvando ? 'Salvando…' : 'Salvar treino'}</Button>
       </div>

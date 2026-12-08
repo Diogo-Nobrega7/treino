@@ -9,7 +9,7 @@ Sem `VITE_SUPABASE_*` o app roda em modo local (localStorage), mesma interface (
 ## Regras
 - Regras de treino só em `src/lib/` como funções puras, sempre com teste (`npm test`): `progressao.ts` (seção 7 da especificação), `calendario.ts`, `motor.ts`.
 - Telas não falam com o Supabase: usam `useEstado()` e as ações de `src/data/store.ts`.
-- Programa (exercícios, A, B, Leve) vive em `src/data/programa.ts`. Mudou? `npm run seed` e rodar `supabase/seed.sql` de novo (é idempotente; os ids são a posição na lista: só acrescente no fim).
+- Programa (exercícios, A, B, Leve) vive em `src/data/programa.ts`, só com o que a ME200 faz: polia alta com barra longa, voador (almofadas + pegadores), polia baixa na frente com pegador curto na corrente. Ela não tem supino nem desenvolvimento. Mudou? `npm run seed` e rodar `supabase/seed.sql` de novo (é idempotente; os ids são a posição na lista: só acrescente no fim).
 - Banco: toda mudança é migração nova numerada; dados pessoais têm `user_id default auth.uid()` + RLS "só o dono"; catálogo só leitura.
 - Segurança do joelho (não remover): sem agachamento/extensor/flexor; perna sem carga; dor no joelho trava a progressão das pernas; avisos fixos em `features/comum.tsx`.
 - O treino em andamento fica em localStorage (`features/treino/rascunho.ts`) até salvar.

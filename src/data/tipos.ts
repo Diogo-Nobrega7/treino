@@ -21,7 +21,7 @@ export interface Exercicio {
   por_lado: boolean
   /** Quanto sobe a meta de peso corporal (reps ou segundos) quando completa todas as séries. */
   passo_progressao: number | null
-  /** Mostra o campo de carga ao registrar (máquina; e o crunch, que usa a estação sem subir carga). */
+  /** Mostra o campo de carga ao registrar (exercícios de máquina). */
   registra_carga: boolean
   dica_estacao: string | null
 }

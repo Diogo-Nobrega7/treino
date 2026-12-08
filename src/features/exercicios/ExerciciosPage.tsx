@@ -17,6 +17,8 @@ export function ExerciciosPage({ aba }: { aba: string }) {
       </div>
     )
   }
+  // Só o que está em algum treino (exercícios que a estação não faz continuam no banco, para o histórico, mas somem da lista).
+  const usados = new Set(treinoEx.map((te) => te.exercicio_id))
   const emQue = (id: number) => [...new Set(treinoEx.filter((te) => te.exercicio_id === id).map((te) => treinos.find((t) => t.id === te.treino_id)?.codigo))].filter(Boolean).join(' · ')
   const grupos: { titulo: string; tipo: Exercicio['tipo'] }[] = [
     { titulo: 'Na estação (máquina)', tipo: 'maquina' }, { titulo: 'Peso do corpo', tipo: 'peso_corporal' },
@@ -29,7 +31,7 @@ export function ExerciciosPage({ aba }: { aba: string }) {
         <section key={g.tipo}>
           <h2 className="rotulo mb-2">{g.titulo}</h2>
           <ul className="grid gap-2 md:grid-cols-2">
-            {exercicios.filter((e) => e.tipo === g.tipo).map((e) => <ItemExercicio key={e.id} ex={e} treinos={emQue(e.id)} />)}
+            {exercicios.filter((e) => e.tipo === g.tipo && usados.has(e.id)).map((e) => <ItemExercicio key={e.id} ex={e} treinos={emQue(e.id)} />)}
           </ul>
         </section>
       ))}
