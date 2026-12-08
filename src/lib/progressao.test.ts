@@ -223,3 +223,10 @@ describe('motor: simulação de algumas sessões', () => {
 it('somarDias atravessa meses', () => {
   expect(somarDias('2026-12-30', 3)).toBe('2027-01-02')
 })
+
+it('URL do Supabase colada com caminho a mais vira só o endereço base', async () => {
+  const { urlBase } = await import('@/data/supabase')
+  expect(urlBase('https://abc.supabase.co/rest/v1/')).toBe('https://abc.supabase.co')
+  expect(urlBase(' https://abc.supabase.co ')).toBe('https://abc.supabase.co')
+  expect(urlBase('')).toBeUndefined()
+})
