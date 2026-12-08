@@ -7,6 +7,7 @@ Os dados ficam no Supabase e **só a sua conta** consegue ler ou mudar (RLS). Un
 
 1. supabase.com → **New project** (nome: `treino`, região São Paulo). Guarde a senha do banco.
 2. **SQL Editor → New query**: cole **todo** o `supabase/migrations/0001_inicial.sql` → **Run** ("Success").
+2b. Nova query: cole **todo** o `supabase/migrations/0002_permissoes.sql` → **Run**.
 3. Nova query: cole **todo** o `supabase/seed.sql` → **Run**. Isso cria os exercícios e os treinos A, B e Leve.
    (Pode rodar de novo quando o programa mudar: o histórico não é apagado.)
 4. **Criar sua conta:** **Authentication → Users → Add user → Create new user**, com seu e-mail e uma senha forte,
